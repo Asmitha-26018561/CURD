@@ -21,6 +21,7 @@ To develop a Django-based web application that performs CRUD (Create, Read, Upda
 
 
 
+
 ## OUTPUT
 
 
