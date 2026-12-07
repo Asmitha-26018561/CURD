@@ -1,5 +1,5 @@
 # EX.No: 03 DEVELOP A DJANGO-BASED CRUD APPLICATION
-## Date:
+## Date:25.11.26
 ## AIM
 
 To develop a Django-based web application that performs CRUD (Create, Read, Update, and Delete) operations on student records.
@@ -18,12 +18,56 @@ To develop a Django-based web application that performs CRUD (Create, Read, Upda
 10. Run the Django development server and perform all CRUD operations through the web browser.
 
 ## PROGRAM
+```
+<html>
+<head>
+    <title>CALCULATE CHURN RATE</title>
+</head>
+<body>
+    <form method="post">
+        {% csrf_token %}
+        <h1>CHURN RATE CALCULATE</h1>
+        <label>Customer at start</label>
+        <input type="number" name="cstart" required>
+        <br><br>
+        <label>Customer Lost</label>
+        <input type="number" name="clost" required>
+        <br><br>
+        <button type="submit">CALCULATE</button>
+        <h3>cstart value is {{st}}</h3>
+        <h3>clost value is {{lt}}</h3>
+        <h3>churn rate is {{result}}%</h3>
+    </form>
+</body>
+</html>
+```
+```
+views.py
+from django.shortcuts import render
+from django.http import HttpResponse
 
+def home(request):
+    return HttpResponse("WELCOME TO JOYFULL WORLD")
+
+def churn_rate(request):
+    if request.method == "POST":
+        cstart = int(request.POST.get("cstart"))
+        clost = int(request.POST.get("clost"))
+        if cstart != 0:
+            churn = (clost / cstart) * 100
+            print("Customers at start=", cstart)
+            print("Customer lost=", clost)
+            print("Customer churn rate=", churn)
+            return render(request, "churn.html", {"st": cstart, "lt": clost, "result": churn})
+    return render(request, "churn.html")
+
+```
 
 
 
 ## OUTPUT
-
+![alt text](1.png)
+![alt text](2.png)
 
 
 ## RESULT
